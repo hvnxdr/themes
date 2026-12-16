@@ -14,14 +14,14 @@ border = "#1e1e1e"
 accent = "#346bf1"
 
 [colors.accents]
-blue = "#346bf1"
-green = "#22c55e"
-magenta = "#a855f7"
-orange = "#f97316"
-purple = "#c084fc"
-red = "#fb414a"
-yellow = "#fe9a00"
-cyan = "#06b6d4"
+blue = "#6b9eff"
+green = "#7ec699"
+magenta = "#b48ead"
+orange = "#e09568"
+purple = "#cca9c6"
+red = "#e06c75"
+yellow = "#e5b567"
+cyan = "#6ec3c9"
 
 [colors.list.item.selection]
 background = "#141414"
