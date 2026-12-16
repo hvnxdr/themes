@@ -5,6 +5,7 @@ Personal cross-app color theme collection generated from canonical palettes in [
 ## Themes
 
 - **Neutral Dark** ([`palettes/neutral-dark.json`](./palettes/neutral-dark.json)) — Pure neutral off-black (`#0e0e0e` / `#0b0b0b`) dark theme with `#346bf1` blue accent.
+- **Neutral Light** ([`palettes/neutral-light.json`](./palettes/neutral-light.json)) — Pure neutral off-white (`#f7f7f7` / `#efefef`) light theme with `#2557d6` blue accent.
 
 ## Supported Apps
 
@@ -29,9 +30,9 @@ python3 scripts/build.py
 ```
 
 Then select the theme in each app:
-- **T3 Code:** Settings → Appearance → **Neutral Dark**
-- **Vicinae:** Settings → Theme → **Neutral Dark** (`neutral-dark`)
-- **Ghostty:** `theme = dark:Neutral Dark,light:Atom One Light` (or `theme = Neutral Dark`) in `~/.config/ghostty/config.ghostty`
+- **T3 Code:** Settings → Appearance → **Neutral** (includes both dark and light variants in `t3code/neutral.json`)
+- **Vicinae:** Settings → Theme → **Neutral Dark** (`neutral-dark`) / **Neutral Light** (`neutral-light`)
+- **Ghostty:** `theme = dark:Neutral Dark,light:Neutral Light` in `~/.config/ghostty/config.ghostty`
 
 ## Adding a new theme
 

@@ -1,0 +1,31 @@
+# Neutral Light - Pure neutral off-white light theme with blue accent
+
+[meta]
+version = 1
+name = "Neutral Light"
+description = "Pure neutral off-white light theme with blue accent"
+variant = "light"
+
+[colors.core]
+background = "#f7f7f7"
+foreground = "#1c1c1c"
+secondary_background = "#efefef"
+border = "#dcdcdc"
+accent = "#2557d6"
+
+[colors.accents]
+blue = "#2557d6"
+green = "#2d8a56"
+magenta = "#8b4d82"
+orange = "#c45d28"
+purple = "#a36099"
+red = "#c93c46"
+yellow = "#a67418"
+cyan = "#1f7f87"
+
+[colors.list.item.selection]
+background = "#f0f0f0"
+secondary_background = "#eaeaea"
+
+[colors.grid.item]
+background = "#f0f0f0"

@@ -4,14 +4,15 @@
 from __future__ import annotations
 
 import json
+from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PALETTES_DIR = ROOT / "palettes"
 
 
-def build_t3code(p: dict) -> tuple[Path, str]:
-    m, n, a, s = p["meta"], p["neutral"], p["accent"], p["semantic"]
+def t3code_colors(p: dict) -> dict[str, str]:
+    n, a, s = p["neutral"], p["accent"], p["semantic"]
     overrides = p.get("overrides", {}).get("t3code", {})
 
     colors = {
@@ -78,19 +79,47 @@ def build_t3code(p: dict) -> tuple[Path, str]:
         "warningSurface": s["warningSurface"],
     }
     colors.update(overrides.get("colors", {}))
+    return colors
 
-    doc: dict = {
-        "version": 1,
-        "name": m["name"],
-        "appearance": m["appearance"],
-        "canvas": n["bgBase"],
-        "accent": a["primary"],
-        "colors": colors,
-    }
-    if overrides.get("css"):
-        doc["css"] = overrides["css"]
 
-    return ROOT / "t3code" / f"{m['id']}.json", json.dumps(doc, indent=2) + "\n"
+def build_t3code_groups(palettes: list[dict]) -> list[tuple[Path, str]]:
+    """Group palettes by meta.family into a single T3 Code theme with light/dark variants."""
+    groups: dict[str, list[dict]] = defaultdict(list)
+    for p in palettes:
+        m = p["meta"]
+        groups[m.get("family") or m["id"]].append(p)
+
+    outputs: list[tuple[Path, str]] = []
+    for group_id, members in groups.items():
+        by_appearance = {p["meta"]["appearance"]: p for p in members}
+        primary = by_appearance.get("dark") or members[0]
+        primary_app = primary["meta"]["appearance"]
+        other_app = "light" if primary_app == "dark" else "dark"
+
+        doc: dict = {
+            "version": 1,
+            "name": primary["meta"].get("familyName", primary["meta"]["name"])
+            if len(members) > 1
+            else primary["meta"]["name"],
+            "appearance": primary_app,
+            "canvas": primary["neutral"]["bgBase"],
+            "accent": primary["accent"]["primary"],
+            "colors": t3code_colors(primary),
+        }
+
+        if other_app in by_appearance:
+            doc["variants"] = {other_app: t3code_colors(by_appearance[other_app])}
+
+        css_parts: list[str] = []
+        for p in members:
+            css = p.get("overrides", {}).get("t3code", {}).get("css")
+            if css and css not in css_parts:
+                css_parts.append(css)
+        if css_parts:
+            doc["css"] = "\n".join(css_parts)
+
+        outputs.append((ROOT / "t3code" / f"{group_id}.json", json.dumps(doc, indent=2) + "\n"))
+    return outputs
 
 
 def build_vicinae(p: dict) -> tuple[Path, str]:
@@ -169,21 +198,23 @@ def build_ghostty(p: dict) -> tuple[Path, str]:
     return ROOT / "ghostty" / m["name"], "\n".join(lines) + "\n"
 
 
-EXPORTERS = [build_t3code, build_vicinae, build_ghostty]
-
-
 def main() -> None:
-    palettes = sorted(PALETTES_DIR.glob("*.json"))
-    if not palettes:
+    palette_paths = sorted(PALETTES_DIR.glob("*.json"))
+    if not palette_paths:
         raise SystemExit("No palettes found in palettes/")
 
-    for path in palettes:
-        palette = json.loads(path.read_text(encoding="utf-8"))
-        for exporter in EXPORTERS:
-            out_path, content = exporter(palette)
-            out_path.parent.mkdir(parents=True, exist_ok=True)
-            out_path.write_text(content, encoding="utf-8")
-            print(f"wrote {out_path.relative_to(ROOT)}")
+    palettes = [json.loads(path.read_text(encoding="utf-8")) for path in palette_paths]
+
+    outputs: list[tuple[Path, str]] = []
+    outputs.extend(build_t3code_groups(palettes))
+    for p in palettes:
+        outputs.append(build_vicinae(p))
+        outputs.append(build_ghostty(p))
+
+    for out_path, content in outputs:
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(content, encoding="utf-8")
+        print(f"wrote {out_path.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":

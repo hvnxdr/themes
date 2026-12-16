@@ -1,0 +1,80 @@
+{
+  "meta": {
+    "id": "neutral-light",
+    "name": "Neutral Light",
+    "family": "neutral",
+    "familyName": "Neutral",
+    "description": "Pure neutral off-white light theme with blue accent",
+    "appearance": "light"
+  },
+  "neutral": {
+    "bgDeep": "#efefef",
+    "bgBase": "#f7f7f7",
+    "bgHover": "#e8e8e8",
+    "bgSelected": "#e4e4e4",
+    "bgSurface": "#f0f0f0",
+    "bgRaised": "#eaeaea",
+    "borderSubtle": "#e2e2e2",
+    "border": "#dcdcdc",
+    "input": "#d0d0d0",
+    "borderStrong": "#c6c6c6",
+    "scrollbar": "#d4d4d4",
+    "scrollbarHover": "#b8b8b8",
+    "fgMuted": "#6b6b6b",
+    "fgSubtle": "#525252",
+    "fg": "#1c1c1c"
+  },
+  "accent": {
+    "primary": "#2557d6",
+    "hover": "#1d4ed8",
+    "bright": "#3b6ee8",
+    "tint": "#e6edfc",
+    "on": "#ffffff"
+  },
+  "ansi": {
+    "black": "#1c1c1c",
+    "red": "#c93c46",
+    "green": "#2d8a56",
+    "yellow": "#a67418",
+    "blue": "#2557d6",
+    "magenta": "#8b4d82",
+    "cyan": "#1f7f87",
+    "white": "#bdbdbd",
+    "brightBlack": "#6b6b6b",
+    "brightRed": "#dc535d",
+    "brightGreen": "#3aa168",
+    "brightYellow": "#bd8824",
+    "brightBlue": "#3b6ee8",
+    "brightMagenta": "#a36099",
+    "brightCyan": "#2b969f",
+    "brightWhite": "#f7f7f7",
+    "orange": "#c45d28"
+  },
+  "semantic": {
+    "error": "#d93843",
+    "errorForeground": "#b4232d",
+    "errorSurface": "#fcebec",
+    "warning": "#d98200",
+    "warningForeground": "#9a5b00",
+    "warningSurface": "#fcf3e4",
+    "info": "#2557d6",
+    "infoForeground": "#1d4ed8",
+    "infoSurface": "#e6edfc",
+    "searchBg": "#ffde8b",
+    "searchFg": "#21180a",
+    "searchActiveBg": "#eea52b",
+    "searchActiveFg": "#21180a",
+    "cursor": "#262626",
+    "cursorText": "#f7f7f7",
+    "selectionBg": "#d8e2f8",
+    "selectionFg": "#1c1c1c"
+  },
+  "overrides": {
+    "t3code": {
+      "colors": {
+        "sidebarRowActive": "#e2e2e2"
+      },
+      "css": "[data-slot=\"sidebar-inner\"] { background-image: none !important; }"
+    }
+  }
+}
