@@ -1,17 +1,40 @@
 # themes
 
-Personal themes collection.
+Personal cross-app color theme collection generated from canonical palettes in [`palettes/`](./palettes/).
 
-## T3 Code
+## Themes
 
-- [`t3code/t3-code-better.json`](./t3code/t3-code-better.json) — Neutral off-black dark theme based on stock T3 Code Dark, with the sidebar grain overlay removed.
+- **Neutral Dark** ([`palettes/neutral-dark.json`](./palettes/neutral-dark.json)) — Pure neutral off-black (`#0e0e0e` / `#0b0b0b`) dark theme with `#346bf1` blue accent.
 
-### Install
+## Supported Apps
 
-Copy the theme file into your T3 Code themes directory:
+| App | Output directory | Install location |
+| :--- | :--- | :--- |
+| **T3 Code** | [`t3code/`](./t3code/) | `~/.t3/userdata/themes/` |
+| **Vicinae** | [`vicinae/`](./vicinae/) | `~/.local/share/vicinae/themes/` |
+| **Ghostty** | [`ghostty/`](./ghostty/) | `~/.config/ghostty/themes/` |
+
+## Usage
+
+### Build all themes from palettes
 
 ```bash
-cp t3code/t3-code-better.json ~/.t3/userdata/themes/
+python3 scripts/build.py
 ```
 
-Then select **T3 Code Better** in T3 Code's Appearance settings.
+### Install locally
+
+```bash
+./scripts/install.sh
+```
+
+Then select the theme in each app:
+- **T3 Code:** Settings → Appearance → **Neutral Dark**
+- **Vicinae:** Settings → Theme → **Neutral Dark** (`neutral-dark`)
+- **Ghostty:** `theme = dark:Neutral Dark,light:Atom One Light` (or `theme = Neutral Dark`) in `~/.config/ghostty/config.ghostty`
+
+## Adding a new theme
+
+1. Add `palettes/<theme-id>.json` following [`palettes/neutral-dark.json`](./palettes/neutral-dark.json).
+2. Run `python3 scripts/build.py` to generate files for every app.
+3. Run `./scripts/install.sh` to install locally.

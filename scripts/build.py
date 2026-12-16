@@ -1,0 +1,190 @@
+#!/usr/bin/env python3
+"""Generate app-specific themes from palettes/*.json."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+PALETTES_DIR = ROOT / "palettes"
+
+
+def build_t3code(p: dict) -> tuple[Path, str]:
+    m, n, a, s = p["meta"], p["neutral"], p["accent"], p["semantic"]
+    overrides = p.get("overrides", {}).get("t3code", {})
+
+    colors = {
+        "accent": a["primary"],
+        "accentForeground": a["on"],
+        "accentSurface": n["bgRaised"],
+        "accentSurfaceForeground": n["fg"],
+        "border": n["border"],
+        "canvas": n["bgBase"],
+        "chrome": n["bgBase"],
+        "codeBackground": n["bgSurface"],
+        "codeForeground": n["fg"],
+        "error": s["error"],
+        "errorForeground": s["errorForeground"],
+        "errorSurface": s["errorSurface"],
+        "focus": a["primary"],
+        "iconMuted": n["fgMuted"],
+        "input": n["input"],
+        "messageAction": a["primary"],
+        "messageActionForeground": a["on"],
+        "messageActionHover": a["hover"],
+        "messageForeground": n["fg"],
+        "messageSurface": n["bgRaised"],
+        "muted": n["bgSurface"],
+        "mutedForeground": n["fgMuted"],
+        "placeholder": n["fgMuted"],
+        "searchMatchActiveBackground": s["searchActiveBg"],
+        "searchMatchActiveForeground": s["searchActiveFg"],
+        "searchMatchBackground": s["searchBg"],
+        "searchMatchForeground": s["searchFg"],
+        "secondary": n["bgSurface"],
+        "secondaryForeground": n["fg"],
+        "secondaryLabel": n["fgMuted"],
+        "sidebar": n["bgDeep"],
+        "sidebarBorder": n["borderSubtle"],
+        "sidebarControlSurface": n["bgHover"],
+        "sidebarForeground": n["fg"],
+        "sidebarMutedForeground": n["fgSubtle"],
+        "sidebarRowActive": n["bgSurface"],
+        "sidebarRowHover": n["bgHover"],
+        "sidebarRowSelected": n["bgSelected"],
+        "surface": n["bgSurface"],
+        "surfaceOverlay": n["bgRaised"],
+        "surfaceRaised": n["bgRaised"],
+        "terminalBackground": n["bgBase"],
+        "terminalCursor": s["cursor"],
+        "terminalForeground": n["fg"],
+        "terminalScrollbar": n["scrollbar"],
+        "terminalScrollbarHover": n["scrollbarHover"],
+        "terminalSelection": s["selectionBg"],
+        "text": n["fg"],
+        "textMuted": n["fgMuted"],
+        "toolbar": n["bgBase"],
+        "toolbarBorder": n["border"],
+        "toolbarControl": n["bgSurface"],
+        "toolbarControlForeground": n["fg"],
+        "toolbarControlHover": n["bgRaised"],
+        "toolbarForeground": n["fg"],
+        "update": s["info"],
+        "updateForeground": s["infoForeground"],
+        "updateSurface": s["infoSurface"],
+        "warning": s["warning"],
+        "warningForeground": s["warningForeground"],
+        "warningSurface": s["warningSurface"],
+    }
+    colors.update(overrides.get("colors", {}))
+
+    doc: dict = {
+        "version": 1,
+        "name": m["name"],
+        "appearance": m["appearance"],
+        "canvas": n["bgBase"],
+        "accent": a["primary"],
+        "colors": colors,
+    }
+    if overrides.get("css"):
+        doc["css"] = overrides["css"]
+
+    return ROOT / "t3code" / f"{m['id']}.json", json.dumps(doc, indent=2) + "\n"
+
+
+def build_vicinae(p: dict) -> tuple[Path, str]:
+    m, n, a, ansi = p["meta"], p["neutral"], p["accent"], p["ansi"]
+    overrides = p.get("overrides", {}).get("vicinae", {})
+    icon_line = f'icon = "{overrides["icon"]}"\n' if overrides.get("icon") else ""
+
+    content = (
+        f"# {m['name']} - {m['description']}\n"
+        f"\n"
+        f"[meta]\n"
+        f"version = 1\n"
+        f'name = "{m["name"]}"\n'
+        f'description = "{m["description"]}"\n'
+        f'variant = "{m["appearance"]}"\n'
+        f"{icon_line}"
+        f"\n"
+        f"[colors.core]\n"
+        f'background = "{n["bgBase"]}"\n'
+        f'foreground = "{n["fg"]}"\n'
+        f'secondary_background = "{n["bgDeep"]}"\n'
+        f'border = "{n["border"]}"\n'
+        f'accent = "{a["primary"]}"\n'
+        f"\n"
+        f"[colors.accents]\n"
+        f'blue = "{ansi["blue"]}"\n'
+        f'green = "{ansi["green"]}"\n'
+        f'magenta = "{ansi["magenta"]}"\n'
+        f'orange = "{ansi["orange"]}"\n'
+        f'purple = "{ansi["brightMagenta"]}"\n'
+        f'red = "{ansi["red"]}"\n'
+        f'yellow = "{ansi["yellow"]}"\n'
+        f'cyan = "{ansi["cyan"]}"\n'
+        f"\n"
+        f"[colors.list.item.selection]\n"
+        f'background = "{n["bgSurface"]}"\n'
+        f'secondary_background = "{n["bgRaised"]}"\n'
+        f"\n"
+        f"[colors.grid.item]\n"
+        f'background = "{n["bgSurface"]}"\n'
+    )
+    return ROOT / "vicinae" / f"{m['id']}.toml", content
+
+
+def build_ghostty(p: dict) -> tuple[Path, str]:
+    m, n, ansi, s = p["meta"], p["neutral"], p["ansi"], p["semantic"]
+    ansi_order = [
+        "black",
+        "red",
+        "green",
+        "yellow",
+        "blue",
+        "magenta",
+        "cyan",
+        "white",
+        "brightBlack",
+        "brightRed",
+        "brightGreen",
+        "brightYellow",
+        "brightBlue",
+        "brightMagenta",
+        "brightCyan",
+        "brightWhite",
+    ]
+    lines = [f"palette = {i}={ansi[key]}" for i, key in enumerate(ansi_order)]
+    lines.extend(
+        [
+            f"background = {n['bgBase']}",
+            f"foreground = {n['fg']}",
+            f"cursor-color = {s['cursor']}",
+            f"cursor-text = {s['cursorText']}",
+            f"selection-background = {s['selectionBg']}",
+            f"selection-foreground = {s['selectionFg']}",
+        ]
+    )
+    return ROOT / "ghostty" / m["name"], "\n".join(lines) + "\n"
+
+
+EXPORTERS = [build_t3code, build_vicinae, build_ghostty]
+
+
+def main() -> None:
+    palettes = sorted(PALETTES_DIR.glob("*.json"))
+    if not palettes:
+        raise SystemExit("No palettes found in palettes/")
+
+    for path in palettes:
+        palette = json.loads(path.read_text(encoding="utf-8"))
+        for exporter in EXPORTERS:
+            out_path, content = exporter(palette)
+            out_path.parent.mkdir(parents=True, exist_ok=True)
+            out_path.write_text(content, encoding="utf-8")
+            print(f"wrote {out_path.relative_to(ROOT)}")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,31 @@
+# Neutral Dark - Pure neutral off-black dark theme with blue accent
+
+[meta]
+version = 1
+name = "Neutral Dark"
+description = "Pure neutral off-black dark theme with blue accent"
+variant = "dark"
+
+[colors.core]
+background = "#0e0e0e"
+foreground = "#f5f5f5"
+secondary_background = "#0b0b0b"
+border = "#1e1e1e"
+accent = "#346bf1"
+
+[colors.accents]
+blue = "#346bf1"
+green = "#22c55e"
+magenta = "#a855f7"
+orange = "#f97316"
+purple = "#c084fc"
+red = "#fb414a"
+yellow = "#fe9a00"
+cyan = "#06b6d4"
+
+[colors.list.item.selection]
+background = "#141414"
+secondary_background = "#181818"
+
+[colors.grid.item]
+background = "#141414"
