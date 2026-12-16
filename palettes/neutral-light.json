@@ -4,7 +4,7 @@
     "name": "Neutral Light",
     "family": "neutral",
     "familyName": "Neutral",
-    "description": "Pure neutral off-white light theme with blue accent",
+    "description": "Pure neutral off-white light theme with monochrome accent",
     "appearance": "light"
   },
   "neutral": {
@@ -25,11 +25,11 @@
     "fg": "#1c1c1c"
   },
   "accent": {
-    "primary": "#2557d6",
-    "hover": "#1d4ed8",
-    "bright": "#3b6ee8",
-    "tint": "#e6edfc",
-    "on": "#ffffff"
+    "primary": "#1c1c1c",
+    "hover": "#0e0e0e",
+    "bright": "#333333",
+    "tint": "#e8e8e8",
+    "on": "#f7f7f7"
   },
   "ansi": {
     "black": "#1c1c1c",
@@ -57,16 +57,16 @@
     "warning": "#d98200",
     "warningForeground": "#9a5b00",
     "warningSurface": "#fcf3e4",
-    "info": "#2557d6",
-    "infoForeground": "#1d4ed8",
-    "infoSurface": "#e6edfc",
+    "info": "#1c1c1c",
+    "infoForeground": "#1c1c1c",
+    "infoSurface": "#eaeaea",
     "searchBg": "#ffde8b",
     "searchFg": "#21180a",
     "searchActiveBg": "#eea52b",
     "searchActiveFg": "#21180a",
-    "cursor": "#262626",
+    "cursor": "#1c1c1c",
     "cursorText": "#f7f7f7",
-    "selectionBg": "#d8e2f8",
+    "selectionBg": "#dcdcdc",
     "selectionFg": "#1c1c1c"
   },
   "overrides": {

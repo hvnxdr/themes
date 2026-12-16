@@ -1,9 +1,9 @@
-# Neutral Light - Pure neutral off-white light theme with blue accent
+# Neutral Light - Pure neutral off-white light theme with monochrome accent
 
 [meta]
 version = 1
 name = "Neutral Light"
-description = "Pure neutral off-white light theme with blue accent"
+description = "Pure neutral off-white light theme with monochrome accent"
 variant = "light"
 
 [colors.core]
@@ -11,7 +11,7 @@ background = "#f7f7f7"
 foreground = "#1c1c1c"
 secondary_background = "#efefef"
 border = "#dcdcdc"
-accent = "#2557d6"
+accent = "#1c1c1c"
 
 [colors.accents]
 blue = "#2557d6"
